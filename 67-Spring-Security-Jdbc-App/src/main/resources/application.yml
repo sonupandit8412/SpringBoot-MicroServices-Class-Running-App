@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test2
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update # you can set it to 'create' if you want Hibernate to create tables for you, but be careful in production
+    show-sql: true # This will enable SQL query logging, useful for debugging
+
+# You can add other Spring Boot configurations below if needed

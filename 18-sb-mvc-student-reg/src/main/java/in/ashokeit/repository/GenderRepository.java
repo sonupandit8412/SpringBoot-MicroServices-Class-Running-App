@@ -1,0 +1,13 @@
+package in.ashokeit.repository;
+
+import java.io.Serializable;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import in.ashokeit.entity.Gender;
+
+@Repository
+public interface GenderRepository extends JpaRepository<Gender, Serializable>{
+
+}

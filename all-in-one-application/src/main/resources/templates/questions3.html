@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+
+<style type="text/css">
+
+body {
+    font-family: lato;
+    background-color: #fff;
+}
+
+.container {
+    height: 450px;
+    width: 1000px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border: 4px solid #ddd;
+    box-shadow: 0 0 8px 3px #fff;
+    border-radius: 20px;
+}
+
+.title {
+    padding-top: 40px;
+    text-align: center;
+    font-size: 36px;
+    text-transform: uppercase;
+    color: #1e4b87;
+    font-weight: 700;
+    padding-bottom: 15px;
+}
+
+.question {
+    padding: 20px;
+    font-size: 22px;
+    background: #ddd;
+    border-radius: 20px;
+    margin: 10px 0 10px 0;
+    color: #000;
+}
+
+.option {
+    width: 470px;
+    display: inline-block;
+    padding: 10px 0 10px 15px;
+    vertical-align: middle;
+    background: rgba(255, 255, 255, 0.5);
+    margin: 10px 0 10px 10px;
+    color: #000;
+    border-radius: 20px;
+    font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.option:hover {
+    background: #00a3e8;
+    color: #000;
+}
+
+.next {
+    margin-top: 25px;
+  margin-bottom: 25px;
+  background: #3498db;
+    color: #fff;
+    padding-top: 12px;
+    padding-bottom: 35px;
+    border: none;
+    font-size: 20px;
+    letter-spacing: 4px;
+    outline: none;
+    width: 200px;
+    height: 35px;
+    border-radius: 20px;
+    cursor: pointer;
+    float: right;
+    margin-left: 15px;
+}
+
+
+.next:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+.previous {
+    margin-top: 25px;
+  margin-bottom: 25px;
+  background: #3498db;
+    color: #fff;
+    padding-top: 12px;
+    padding-bottom: 35px;
+    border: none;
+    font-size: 20px;
+    letter-spacing: 4px;
+    outline: none;
+    width: 200px;
+    height: 35px;
+    border-radius: 20px;
+    cursor: pointer;
+    float: right;
+    margin-left: 15px;
+}
+
+
+.result {
+    height: 100px;
+    text-align: center;
+    font-size: 75px;
+  
+}
+
+.option input:checked .option {
+    background: #08038c;
+    color: #000;
+}
+
+
+</style>
+
+</head>
+<body>
+    <div id="quizContainer" class="container">
+        <div class="title">PATIENT HEALTH QUESTIONNAIRE</div>
+        <div id="question" class="question"></div>
+        <label class="option"><input type="radio" name="option" value="0" /><span id="opt1">Not at all</span></label>
+        <label class="option"><input type="radio" name="option" value="1" /><span id="opt2">Several days</span></label>
+        <label class="option"><input type="radio" name="option" value="2" /><span id="opt3">More than half the days</span></label>
+        <label class="option"><input type="radio" name="option" value="3" /><span id="opt4">Nearly every day</span></label>
+       
+        <button id="nextButton" class="next" onclick="loadNextQuestion();">Next >></button>
+        <button id="previousButton" class="previous" onclick="loadPreviousQuestion();" style="display:none;"><< Previous</button>
+    </div>
+
+    <div id="result" class="container result" style="display: none;"></div>
+
+    <script type="text/javascript">
+        // Questions for the quiz app
+        var questions = [{
+            "question": "Little interest or pleasure in doing things.",
+        }, {
+            "question": "Feeling down, depressed, or hopeless.",
+        },
+        {
+            "question": "Trouble falling or staying asleep, or sleeping too much.",
+        },
+        {
+            "question": "Feeling tired or having little energy.",
+        },
+        {
+            "question": "Poor appetite or overeating.",
+        },
+        {
+            "question": "Feeling bad about yourself or that you are a failure or have let yourself or your family down.",
+        },
+        {
+            "question": "Moving or speaking so slowly that other people could have noticed. Or the opposite being so fidgety or restless that you have been moving around a lot more than usual.",
+        }
+        ,
+        {
+            "question": "people could have noticed Moving or speaking so slowly that other people could have noticed. Or the opposite being so fidgety or restless that you have been moving around a lot more than usual.",
+        },
+        {
+            "question": "Thoughts that you would be better off dead, or of hurting yourself.",
+        }
+        ];
+
+        // Script to run the game
+        var currentQuestion = 0;
+        var score = 0;
+        var totQuestions = questions.length;
+        var userAnswers = new Array(totQuestions);
+        var questionAnswered = new Array(totQuestions).fill(false); // Track if a question has been answered
+
+        var container = document.getElementById('quizContainer');
+        var questionEl = document.getElementById('question');
+        var opt1 = document.getElementById('opt1');
+        var opt2 = document.getElementById('opt2');
+        var opt3 = document.getElementById('opt3');
+        var opt4 = document.getElementById('opt4');
+        var nextButton = document.getElementById('nextButton');
+        var previousButton = document.getElementById('previousButton');
+        var resultCont = document.getElementById('result');
+
+        function loadQuestion(questionIndex) {
+            var q = questions[questionIndex];
+            questionEl.textContent = (questionIndex + 1) + '. ' + q.question;
+        }
+
+        function loadNextQuestion() {
+            var selectedOption = document.querySelector('input[type=radio]:checked');
+
+            if (!selectedOption) {
+                alert('Please select your answer!');
+                return;
+            }
+
+            var answer = selectedOption.value;
+            var previousAnswer = userAnswers[currentQuestion];
+            
+            console.log(Number.parseInt(answer));
+            
+            
+            if (!questionAnswered[currentQuestion]) {
+                // Update the score only if the question has not been answered before
+                score += Number.parseInt(answer);
+                questionAnswered[currentQuestion] = true;
+                console.log("SCORE : "+score);
+            } else {
+                // If the question has been answered before, update the score based on the change
+                score += (Number.parseInt(answer) - Number.parseInt(previousAnswer));
+            }
+            
+            userAnswers[currentQuestion] = answer;
+            selectedOption.checked = false;
+
+            currentQuestion++;
+
+            if (currentQuestion == totQuestions - 1) {
+                nextButton.textContent = 'Finish';
+            }
+
+            if (currentQuestion == totQuestions) {
+                container.style.display = 'none';
+                resultCont.style.display = '';
+                resultCont.textContent = 'Your Score: ' + score;
+                return;
+            }
+
+            loadQuestion(currentQuestion);
+            displaySelectedAnswer();
+            previousButton.style.display = 'inline';
+        }
+
+        function loadPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+                displaySelectedAnswer();
+                nextButton.textContent = 'Next >>';
+
+                if (currentQuestion === 0) {
+                    previousButton.style.display = 'none';
+                }
+            }
+        }
+
+        function displaySelectedAnswer() {
+            var selectedAnswer = userAnswers[currentQuestion];
+            if (selectedAnswer !== undefined) {
+                document.querySelector('input[type=radio][value="' + selectedAnswer + '"]').checked = true;
+            }
+        }
+
+        loadQuestion(currentQuestion);
+    </script>
+</body>
+
+
+</html>

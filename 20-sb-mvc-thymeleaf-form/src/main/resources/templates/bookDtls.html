@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+     <h2>Book Details</h2>
+     Book Id:
+     <p th:text="${book.bookId}"></p><br>
+     Book Name:
+     <p th:text="${book.bookName}"></p><br>
+     Book Price:
+     <p th:text="${book.bookPrice}"></p><br>
+     Book Status:
+     <p th:text="${book.bookStatus}"></p><br>
+     
+     <a href="addBook">Go Back</a>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+
+<style type="text/css">
+
+body {
+    font-family: lato;
+    background-color: #fff;
+}
+
+.container {
+    height: 450px;
+    width: 1000px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border: 4px solid #ddd;
+    box-shadow: 0 0 8px 3px #fff;
+    border-radius: 20px;
+}
+
+.title {
+    padding-top: 40px;
+    text-align: center;
+    font-size: 36px;
+    text-transform: uppercase;
+    color: #1e4b87;
+    font-weight: 700;
+    padding-bottom: 15px;
+}
+
+.question {
+    padding: 20px;
+    font-size: 22px;
+    background: #ddd;
+    border-radius: 20px;
+    margin: 10px 0 10px 0;
+    color: #000;
+}
+
+.option {
+    width: 98%; /* 470px; */
+    display: inline-block;
+    padding: 10px 0 10px 15px;
+    vertical-align: middle;
+    background: rgba(255, 255, 255, 0.5);
+    margin: 10px 0 10px 10px;
+    color: #000;
+    border-radius: 20px;
+    font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.option1 {
+    width: 95%; /* 470px; */
+    display: inline-block;
+    padding: 10px 0 10px 15px;
+    vertical-align: middle;
+    background: rgba(255, 255, 255, 0.5);
+    margin: 10px 0 10px 10px;
+    color: #000;
+    border-radius: 20px;
+    font-size: 15px;
+  margin-bottom: 15px;
+}
+.option:hover {
+    background: #00a3e8;
+    color: #000;
+}
+
+.next {
+    margin-top: 25px;
+  margin-bottom: 25px;
+  background: #3498db;
+    color: #fff;
+    padding-top: 12px;
+    padding-bottom: 35px;
+    border: none;
+    font-size: 20px;
+    letter-spacing: 4px;
+    outline: none;
+    width: 200px;
+    height: 35px;
+    border-radius: 20px;
+    cursor: pointer;
+    float: right;
+    margin-left: 15px;
+}
+
+
+.next:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+.previous {
+    margin-top: 25px;
+  margin-bottom: 25px;
+  background: #3498db;
+    color: #fff;
+    padding-top: 12px;
+    padding-bottom: 35px;
+    border: none;
+    font-size: 20px;
+    letter-spacing: 4px;
+    outline: none;
+    width: 200px;
+    height: 35px;
+    border-radius: 20px;
+    cursor: pointer;
+    float: right;
+    margin-left: 15px;
+}
+
+
+.result {
+    height: 100px;
+    text-align: center;
+    font-size: 75px;
+  
+}
+
+.option input:checked .option {
+    background: #08038c;
+    color: #000;
+}
+
+
+</style>
+
+</head>
+<body>
+    <div id="quizContainer" class="container">
+        <div class="title">PATIENT HEALTH QUESTIONNAIRE</div>
+        <div id="question" class="question"></div>
+
+        <div class="part" style="background-color: lavender; border-radius: 5px;">
+            <label class="option"><input type="radio" name="option" value="0" id="answer1"><span id="opt1">&nbsp;&nbsp;No, not at all</span></label>
+            <label class="option"><input type="radio" name="option" value="1" id="answer2"><span id="opt2">&nbsp;&nbsp;Yes, to some extent</span></label>
+
+            <div class="sub-part" style="padding-left: 2%; display: none; background-color: yellow; border-radius: 10px; width: 100%">
+                <div class="row">
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option1" value="1"><span id="sub-opt1">&nbsp;&nbsp;No, not at all</span></label>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option1" value="2"><span id="sub-opt2">&nbsp;&nbsp;Yes, on a very few occasions, but I manage</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option1" value="3"><span id="sub-opt3">&nbsp;&nbsp;Yes, often, and difficult to manage</span></label>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class "form-group">
+                            <label class="option1"><input type="radio" name="sub-option1" value="4"><span id="sub-opt4">&nbsp;&nbsp;Yes, frequently and excessively stressed, difficult to manage</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <label class="option"><input type="radio" name="option" value="2" id="answer3"><span id="opt3">&nbsp;&nbsp;Yes, to a great extent</span></label>
+
+            <div class="sub-part" style="padding-left: 2%; display: none; background-color: yellow; border-radius: 10px; width: 100%">
+                <div class="row">
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option2" value="1"><span id="sub-opt1">&nbsp;&nbsp;No, not at all</span></label>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option2" value="2"><span id="sub-opt2">&nbsp;&nbsp;Yes, on a very few occasions, but I manage</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option2" value="3"><span id="sub-opt3">&nbsp;&nbsp;Yes, often, and difficult to manage</span></label>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">
+                        <div class="form-group">
+                            <label class="option1"><input type="radio" name="sub-option2" value="4"><span id="sub-opt4">&nbsp;&nbsp;Yes, frequently and excessively stressed, difficult to manage</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="nextButton" class="next" onclick="loadNextQuestion();">Next >></button>
+        <button id="previousButton" class="previous" onclick="loadPreviousQuestion();" style="display: none;"><< Previous</button>
+    </div>
+    <div id="result" class="container result" style="display: none;"></div>
+
+    <script type="text/javascript">
+        const radio2 = document.getElementById('answer2');
+        const radio3 = document.getElementById('answer3');
+        const radio1 = document.getElementById('answer1');
+        const partToToggle = document.querySelector('.sub-part');
+        const partToToggle1 = document.querySelectorAll('.sub-part')[1];
+
+        radio2.addEventListener('change', function() {
+            if (radio2.checked) {
+                partToToggle.style.display = 'block';
+                partToToggle1.style.display = 'none';
+            } else {
+                partToToggle.style.display = 'none';
+            }
+        });
+
+        radio3.addEventListener('change', function() {
+            if (radio3.checked) {
+                partToToggle1.style.display = 'block';
+                partToToggle.style.display = 'none';
+            } else {
+                partToToggle1.style.display = 'none';
+            }
+        });
+
+        radio1.addEventListener('change', function() {
+            if (radio1.checked) {
+                partToToggle.style.display = 'none';
+                partToToggle1.style.display = 'none';
+            } else {
+                partToToggle.style.display = 'block';
+                partToToggle1.style.display = 'block';
+            }
+        });
+        
+        
+    </script>
+
+
+
+    <script type="text/javascript">
+ // Questions for the quiz app
+ var questions = [{
+     "question": "Little interest or pleasure in doing things.",
+ }, {
+     "question": "Feeling down, depressed, or hopeless.",
+ },
+ {
+     "question": "Trouble falling or staying asleep, or sleeping too much.",
+ },
+ {
+     "question": "Feeling tired or having little energy.",
+ },
+ {
+     "question": "Poor appetite or overeating.",
+ },
+ {
+     "question": "Feeling bad about yourself or that you are a failure or have let yourself or your family down.",
+ },
+ {
+     "question": "Trouble concentrating on things, such as reading the newspaper or watching television.",
+ }
+ ,
+ {
+     "question": "Moving or speaking so slowly that other people could have noticed. Or the opposite being so fidgety or restless that you have been moving around a lot more than usual.",
+ },
+ {
+     "question": "Thoughts that you would be better off dead, or of hurting yourself.",
+ }
+ ];
+
+
+ // Script to run the game
+ var currentQuestion = 0;
+ var score = 0;
+ var totQuestions = questions.length;
+ var userAnswers = new Array(totQuestions);
+ var questionAnswered = new Array(totQuestions).fill(false); // Track if a question has been answered
+
+
+ var container = document.getElementById('quizContainer');
+ var questionEl = document.getElementById('question');
+ var opt1 = document.getElementById('opt1');
+ var opt2 = document.getElementById('opt2');
+ var opt3 = document.getElementById('opt3');
+ var opt4 = document.getElementById('opt4');
+ var nextButton = document.getElementById('nextButton');
+ var previousButton = document.getElementById('previousButton');
+ var resultCont = document.getElementById('result');
+
+
+ function loadQuestion(questionIndex) {
+     var q = questions[questionIndex];
+     questionEl.textContent = (questionIndex + 1) + '. ' + q.question;
+ }
+
+
+ function displaySelectedAnswer() {
+     var selectedAnswer = userAnswers[currentQuestion];
+     if (selectedAnswer !== undefined) {
+         document.querySelector('input[type=radio][value="' + selectedAnswer + '"]').checked = true;
+     }
+ }
+
+
+ function loadNextQuestion() {
+     var selectedOption = document.querySelector('input[type=radio]:checked');
+
+
+     
+     if (!selectedOption) {
+         alert('Please select your answer!');
+         return;
+     }
+
+  // Clear the selected radio buttons for name="option"
+/*      document.querySelectorAll('input[name="option"]').forEach(function (radio) {
+         radio.checked = false;
+     }); */
+
+     // Clear the selected radio buttons for name="sub-option2"
+     document.querySelectorAll('input[name="sub-option2"]').forEach(function (radio) {
+         radio.checked = false;
+         partToToggle.style.display = 'none';
+         partToToggle1.style.display = 'none';
+     });
+     
+  // Clear the selected radio buttons for name="sub-option2"
+     document.querySelectorAll('input[name="sub-option1"]').forEach(function (radio) {
+         radio.checked = false;
+         partToToggle.style.display = 'none';
+         partToToggle1.style.display = 'none';
+     });
+
+     var answer = selectedOption.value; // Define the 'answer' variable here
+     var previousAnswer = userAnswers[currentQuestion];
+
+
+     console.log(Number.parseInt(answer));
+
+
+     if (!questionAnswered[currentQuestion]) {
+         // Update the score only if the question has not been answered before
+         score += Number.parseInt(answer);
+         questionAnswered[currentQuestion] = true;
+         console.log("SCORE : " + score);
+     } else {
+         // If the question has been answered before, update the score based on the change
+         score += (Number.parseInt(answer) - Number.parseInt(previousAnswer));
+     }
+
+
+     userAnswers[currentQuestion] = answer;
+     selectedOption.checked = false;
+
+
+     currentQuestion++;
+
+
+     if (currentQuestion == totQuestions - 1) {
+         nextButton.textContent = 'Finish';
+     }
+
+
+     if (currentQuestion == totQuestions) {
+         container.style.display = 'none';
+         resultCont.style.display = '';
+         resultCont.textContent = 'Congratulations 🎉,Your Score: ' + score;
+         return;
+     }
+
+
+     loadQuestion(currentQuestion);
+     displaySelectedAnswer();
+     previousButton.style.display = 'inline';
+
+
+     // Send the API request to save the response
+     fetch('/api/user-responses', {
+         method: 'POST',
+         headers: {
+             'Content-Type': 'application/json',
+         },
+         body: JSON.stringify({ questionIndex: 'A'+currentQuestion, selectedOption: answer }),
+     })
+     .then(response => response.json())
+     .then(data => {
+         console.log('Response saved:', data);
+     })
+     .catch(error => {
+         console.error('Error:', error);
+     });
+ }
+
+
+ function loadPreviousQuestion() {
+     if (currentQuestion > 0) {
+         currentQuestion--;
+         loadQuestion(currentQuestion);
+         displaySelectedAnswer();
+         nextButton.textContent = 'Next >>';
+
+
+         if (currentQuestion === 0) {
+             previousButton.style.display = 'none';
+         }
+     }
+ }
+
+
+ loadQuestion(currentQuestion);
+    </script>
+</body>
+</html>

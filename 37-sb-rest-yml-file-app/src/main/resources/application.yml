@@ -1,0 +1,8 @@
+# server port
+server:
+  port: 8082
+  
+app:
+  messages:
+    greetMsg: Good Morning..!!
+    welcomeMsg: Welcome to ashoke it..!!

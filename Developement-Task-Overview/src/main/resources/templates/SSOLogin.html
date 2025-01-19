@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymleaf.org">
+
+
+<head>
+<meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+       	
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>SSO Redirection Login</title>
+</head>
+<body>
+       <form name="SSOForm" th:action="${ssoUrl}" method="post">
+                  <input name="appid" type="hidden" th:value="${appid}" />
+                  <input name="reqTime" type="hidden" th:value="${reqTime}" />
+                  <input name="version" type="hidden" th:value="${version}" />
+                   <input name="ssoUrl" type="hidden" th:value="${ssoUrl}" />
+                  
+
+      </form>
+              
+             
+ <script >
+  // alert(document.SSOForm.appid.value);
+   //alert(document.SSOForm.ssoUrl.value);
+   //alert("ca login");
+   document.SSOForm.submit();
+  </script>
+
+</body>
+</html>

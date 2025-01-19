@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "bezkoder.openapi.dev-url",
+    "type": "java.lang.String",
+    "description": "A description for 'bezkoder.openapi.dev-url'"
+  },
+  {
+    "name": "bezkoder.openapi.prod-url",
+    "type": "java.lang.String",
+    "description": "A description for 'bezkoder.openapi.prod-url'"
+  },
+  {
+    "name": "springdoc.swagger-ui.try-it-out-enabled",
+    "type": "java.lang.String",
+    "description": "A description for 'springdoc.swagger-ui.try-it-out-enabled'"
+  },
+  {
+    "name": "springdoc.swagger-ui.filter",
+    "type": "java.lang.String",
+    "description": "A description for 'springdoc.swagger-ui.filter'"
+  },
+  {
+    "name": "spring.jpa.spring.jpa.database-platform",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.jpa.spring.jpa.database-platform'"
+  }
+]}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link rel="shortcut icon" href="img/hpcl.png">
+		<title>Manodarpan</title>
+
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="css/jquery-ui.css" type="text/css" >
+	<link rel="stylesheet" href="css/ui.daterangepicker.css" >
+	
+	<link rel="stylesheet" href="css/bootstrap.min.css" >
+	<link href="css/style1.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/datatable/dataTables.bootstrap.min.css">
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<link rel="stylesheet" href="css/style.css">
+	
+	<style>
+	#custmDropdown{
+			background-image: linear-gradient(to right, #1f60b0, #1f60b0);
+		}
+		#custmDropdown1{
+			background-image: linear-gradient(to right, #1f60b0, #1f60b0);
+		}
+		#custmDropdown2{
+			background-image: linear-gradient(to right, #1f60b0, #1f60b0);
+		}
+
+		#custm-nav {
+		background-image: linear-gradient(to right, #1f60b0, #1f60b0);
+		}
+		
+		#custm-nav ul li a:hover {
+			color: #fff;
+			background-color: #cc0113 !important;
+			font-weight: 500;
+			font-size: 15px;
+		}
+	
+	.footer-inner {
+		background-image: linear-gradient(to right, #1f60b0, #1f60b0);
+		color: #fff;
+		font-weight: 500;
+	}
+	.custm-bread1 {
+		background: linear-gradient(#b32f3b, #b32f3b);
+		color: #fff;
+	}
+	.custm-bread2 {
+		background: linear-gradient(#f7f7f7, #f7f7f7);
+		color: #fff;
+	}
+	
+	.color-card {
+    position: relative;
+    width: 15%;
+    margin: 0 0 1.5em;
+    padding: 0 0.75em;
+    overflow: hidden;
+    float: left;
+}
+
+.color-card .color-swatch {
+    position: relative;
+    width: 100%;
+    padding-bottom: 54%;
+}
+
+.color-card .color-data {
+	
+    padding: 0.75em 1em 0.375em;
+    border-right: 1px solid #eaeaea;
+    border-left: 1px solid #eaeaea;
+    border-bottom: 1px solid #eaeaea;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+	
+}
+.selectable{
+	font-size: 12px !important;
+	font-weight:bolder;
+}
+.dropdown-menu-left {
+  right: 0;
+  left: auto;
+}
+	</style>
+	
+
+</head>
+
+<body>
+	 <!-- Preloader -->
+    <div id="preloader">
+        <i class="circle-preloader"></i>
+        <img src="img/hpcl4.png" alt="">
+    </div>
+		<div class="header-section">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" id="custm-nav">
+        <a class="navbar-brand" href="#"><img src="img/hpcl_logo.png" class="img-fluid"></a>
+        <h4 class="me-auto" id="custmHead">
+            <b><img src="img/Manodarpan_Log.png" style="width: 60px; height: 60px; border-radius: 50%; background-color: white;"> Manodarpan</b>
+        </h4>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item active">
+                    <img src="img/nimhanse.bmp" style="width: 60px; height: 60px; border-radius: 50%;" class="nav-link">
+                </li>
+               <!--  <li class="nav-item dropdown" id="claimId2">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"  >User</a>
+                    <div class="dropdown-menu dropdown-menu-end" id="custmDropdown2" style="background-color: blue;" aria-labelledby="navbarDropdown">
+                        <a class="dropdown-item" th:href="@{/logout}">Logout</a>
+                    </div>
+                </li> -->
+            </ul>
+        </div>
+    </nav>
+    <div class="skew-bar"></div>
+</div>
+	<section>
+		
+		<div class="container mt-4">
+			<div class="row">
+				<div class="col">
+				 
+				</div>
+			</div>
+			
+			<div class="row mt-3">
+				<div class="col">
+					
+				</div>
+			</div>
+			
+			
+<section>
+		
+	<div class="container mt-4">
+    <div class="row">
+        <div class="col">
+            <!-- Empty col, can be filled if needed -->
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="custm-bread1">
+                <!-- Content for custm-bread1 -->
+            </div>
+        </div>
+    </div>
+    <div class="row mt-2 text-center">
+        
+        <h6 style="color: red">“Unable to Process your request now , Please try after sometime”.</h6>
+        
+			</div>
+			 
+			 
+
+		</div>
+	</section>
+
+		 
+			<div class="row mt-3 mb-5">
+				<div class="col text-center">
+					
+				</div>
+			</div>
+		
+
+		</div>
+	</section><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+	<footer class="footer">
+		<div class="footer-inner py-2">
+			<div class="container">
+				<div class="row">
+					<div class="col text-center">
+						 &copy; Copyright © 2023-24 <strong><span>HPCL -</span></strong> All Rights Reserved - Official Website of Hindustan Petroleum Corporation Limited, India
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</footer>
+
+
+
+	<!-- Optional JavaScript -->
+	<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+	<script src="js/jquery-3.7.1.slim.min.js" ></script>
+	<script src="js/popper.min.js" ></script>
+	<script src="js/bootstrap.min.js" ></script>
+	<!--<script src="js/jquerymin.js"></script>-->
+	<script src="js/bootstrap.js"></script>
+	<script src="js/jquery.js"></script>
+	
+	<script src="js/data-table/datatables.min.js"></script>
+ 
+	<script src="js/preloader.js"></script>
+	<script type="text/javascript">
+		/*$(document).ready(function() {
+			$('#bootstrap-data-table-export').DataTable();
+		});*/
+	</script>
+	<script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="js/date.js"></script>
+        <script type="text/javascript" src="js/daterangepicker.jQuery.js"></script>
+	
+	<script src="js/jspdf.min.js"></script>
+<script src="js/html2pdf.bundle.js"></script>
+
+ <script type="text/javascript">
+  $(document).ready(function() {
+    $('#downloadPDF').click(function() {
+      const element = document.querySelector('.card');
+
+ //     alert(element);
+      html2pdf(element, {
+    	  
+          filename: 'Instructions.pdf' // Specify the filename here
+        });
+    });
+  });
+  
+  
+</script> 
+	
+	
+			<script>
+		$(function () {
+    
+    $("#claimId1").hover(function () {
+        $("#custmDropdown1").fadeIn("slow");
+    }).mouseleave(function () {
+        $("#custmDropdown1").fadeOut("slow");
+    });
+});
+	</script>
+	<script>
+		$(function () {
+    
+    $("#claimId2").hover(function () {
+        $("#custmDropdown2").fadeIn("slow");
+    }).mouseleave(function () {
+        $("#custmDropdown2").fadeOut("slow");
+    });
+});
+	</script>
+</body>
+
+</html>

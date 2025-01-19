@@ -1,0 +1,14 @@
+server:
+  port: 2222
+
+#This client name  
+spring:
+  application:
+    name: STOCK-CALC-API
+    
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+            

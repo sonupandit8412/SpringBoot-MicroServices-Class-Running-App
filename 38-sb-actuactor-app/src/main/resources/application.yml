@@ -1,0 +1,19 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+        exclude: beans , mapping
+        
+
+  endpoint:
+    shutdown:
+      enabled: true
+        
+        
+        
+        
+        
+        
+        
+        

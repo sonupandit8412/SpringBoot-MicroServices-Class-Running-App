@@ -1,0 +1,23 @@
+
+spring:
+  application:
+    name: GATEWAY-API
+
+server:
+  port: 3333
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER:http://user:password@localhost:8761/eureka}
+
+
+zuul:
+  prefix: /ms
+  routes:
+    greet:
+      path: /api1/**
+      serviceId: GREET-API
+    welcome:
+      path: /api2/**
+      serviceId: WELCOME-API

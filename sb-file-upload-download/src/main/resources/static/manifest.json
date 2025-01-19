@@ -1,0 +1,16 @@
+{
+  "name": "FILE UPLOAD PWA",
+  "short_name": "Spring PWA",
+  "start_url": "./files",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007bff",
+  "description": "File Upload PWA Test",
+  "icons": [
+    {
+      "src": "/images/icon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpg"
+    }
+  ]
+}

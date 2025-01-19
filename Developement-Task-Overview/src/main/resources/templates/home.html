@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+ 
+</head>
+<body>
+
+<section>
+<span class="ms-auto">
+              <a style="float: right;" class="btn btn-primary btn-sm" th:href="@{/home}" >My Board <i class="bi bi-chevron-down"></i></a> </span>
+
+<!-- th:text="${folde.bordName}" -->
+<!--  <div class="mt-2" th:if="${folder != null and folder.size() > 0}" th:each="folde : ${folder}"><b th:text="${folde.bordName} ?: 'My Bord'" style="font-size: 25px" class="card-title" >Development Space  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</b>
+ <button class="btn btn-warning btn-sm" style="float: right;" type="button" onclick="getBordData(this.getAttribute('ukid'),this.getAttribute('bordName'))" th:ukid="${folde.ukid}" th:bordName="${folde.bordName}" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+               Create Workspace
+              </button>
+ <br><span style="color: blue; font-size: 20px" class="bx bxl-squarespace" th:text="${folde.workSpaceName} ?: 'Work Space'"></span>
+ 
+ <span class="ms-auto">
+               </span>
+              </div> -->
+              <div>
+<!-- <span class="ms-auto">
+              <a style="float: right;" class="btn btn-primary btn-sm" th:href="@{/home}" >My Board <i class="bi bi-chevron-down"></i></a> </span>
+</div> -->
+<!-- <div class="mt-2" th:if="${folder.isEmpty()}" ><b   style="font-size: 25px" class="card-title" >My Bord  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</b>
+ <button class="btn btn-warning btn-sm" style="float: right;" type="button"  data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+               Create Workspace
+              </button>
+ <br><span style="color: blue; font-size: 20px" class="bx bxl-squarespace" > Work Space</span>
+ 
+ <span class="ms-auto">
+              <a style="float: right;" class="btn btn-primary btn-sm" th:href="@{/home}" >My Board <i class="bi bi-chevron-down"></i></a> </span>
+              </div> -->
+
+
+
+
+              <!-- Bordered Tabs -->
+              <ul class="nav nav-tabs nav-tabs-bordered" id="borderedTab" role="tablist">
+               <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#bordered-home" type="button" role="tab" aria-controls="home" aria-selected="true"><i class="bx bx-grid-alt"></i> List</button>
+                </li> 
+                <!-- <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#bordered-profile" type="button" role="tab" aria-controls="profile" aria-selected="false"><i class="bx bx-list-ul"></i> List</button>
+                </li> -->
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#bordered-contact" type="button" role="tab" aria-controls="contact" aria-selected="false"><i class="bx bx-chalkboard"></i> Status Board</button>
+                </li>
+                
+                 <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="app1-tab" data-bs-toggle="tab" data-bs-target="#bordered-app1" type="button" role="tab" aria-controls="app1" aria-selected="false"><i class="bx bx-calendar"></i> Calendar</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="app2-tab" data-bs-toggle="tab" data-bs-target="#bordered-app2" type="button" role="tab" aria-controls="app2" aria-selected="false"><i class="bx bx-table"></i> Project Table</button>
+                </li>
+              </ul>
+              
+              <div class="tab-content pt-2" id="borderedTabContent">
+              
+               <div class="tab-pane fade show active" id="bordered-home" role="tabpanel" aria-labelledby="home-tab">
+                 
+                 
+                 <div class="card" th:each="fold : ${folder}">
+                 <div class="card-body">
+                 <!-- th:text="${folde.bordName}" -->
+  <div class="mt-2" th:if="${folder != null and folder.size() > 0}" ><b th:text="${fold.bordName} ?: 'My Bord'" style="font-size: 25px" class="card-title" >Development Space  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</b>
+ <button class="btn btn-warning btn-sm" style="float: right;" type="button" onclick="getBordData(this.getAttribute('ukid'),this.getAttribute('bordName'))" th:ukid="${fold.ukid}" th:bordName="${fold.bordName}" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+               Create Workspace
+              </button>
+ <br><span style="color: blue; font-size: 20px" class="bx bxl-squarespace" th:text="${fold.workSpaceName} ?: 'Work Space'"></span>
+ 
+ <span class="ms-auto">
+             <!--  <button style="float: right;" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">Add Task <i class="bi bi-chevron-down"></i></button> --></span>
+              </div>
+              <!-- th:if="${folder.isEmpty()}" -->
+              <div class="mt-2" th:if="${folder.isEmpty()}" ><b   style="font-size: 25px" class="card-title" >My Bord  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</b>
+ <button class="btn btn-warning btn-sm" style="float: right;" type="button"  data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+               Create Workspace
+              </button>
+ <br><span style="color: blue; font-size: 20px" class="bx bxl-squarespace" > Work Space</span>
+ 
+ <!-- <span class="ms-auto">
+              <a style="float: right;" class="btn btn-primary btn-sm" th:href="@{/home}" >My Board <i class="bi bi-chevron-down"></i></a> </span> -->
+              </div>
+              
+              
+                <hr>
+                 <div class="card-header mt-2" style="background-color: white; padding: 0px;border-color:white;"><b class="bi bi-folder-fill">&nbsp;<span th:text="${fold.folderName}"> Arun Team Project</span>                
+                 </b><small style="float: right;" th:text="${fold.createdeDateTime}">01-01-2024</small></div>
+                 <span id="addTaskSpan"  style="cursor: pointer;"  data-bs-toggle="modal" data-bs-target="#addModel" onclick="putIdInputField(this.getAttribute('folderUkid'))" th:folderUkid="${fold.ukid}"><i class="ri-add-circle-fill">&nbsp;&nbsp;Add Task</i></span>
+                  
+						<div class="card" th:each="task2 : ${fold.addNewEntityTask}">
+						<div class="card-body mt-2">
+							<i style="color: #798eb3" class="bi bi-caret-down-fill"></i>&nbsp;<b  th:text="${task2.projectName}">CGD Project ...</b><br>
+							
+							<div class="mt-2">
+							<!-- <span id="statusId" style="cursor: pointer;"><i class="bi bi-caret-down ms-3"></i><span class="bi bi-record-circle ms-2"><span class="ms-2" th:text="${task2.status}">TO DO</span></span></span> -->
+							
+							<div class="ms-4">
+							<!-- <small style="font-size: 14px" class="card-title">Name</small> -->
+							<table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Assignee</th>
+                    <th scope="col">Due Date</th>
+                    <th scope="col">Priority</th>
+                  </tr>
+                </thead>
+                <tbody>
+                 <!--  <tr>
+                    <th scope="row"><i class="bi bi-caret-down-fill"></i></th>
+                    <td style="padding-left: 0px"><i class="ri-focus-2-fill"></i> Requirement Gathering</td>
+                    <td><i class="ri-user-add-line"></i></td>
+                    <td>Mon</td>
+                    <td><i class="ri-flag-2-fill"></i> High</td>
+                  </tr> -->
+                  <tr th:each="sub : ${task2.addEntitySubTask}">
+                    <th scope="row"><input type="checkbox"></th>
+                    <td  class="ri-focus-2-fill"><span th:text="${sub.name}" style="padding-left: 2%"> Study Existing Application</span></td>
+                    <td class="ri-user-add-line"><span th:text="${sub.assignee}" style="padding-left: 2%"></span></td>
+                    <td th:text="${sub.dueDate}">Today</td>
+                    <td class="ri-flag-2-fill"><span th:text="${sub.priority}" style="padding-left: 2%"> Urgent</span></td>
+                  </tr>
+                 <!--  <tr>
+                    <th scope="row"><input type="checkbox"></th>
+                    <td  style="padding-left: 2%">Ashleigh Langosh</td>
+                    <td>Finance</td>
+                    <td>45</td>
+                    <td>2011-08-12</td>
+                  </tr> -->
+                  
+                </tbody>
+                
+              </table>
+              <a id="addSubTaskModel" onclick="putIdSubTask(this.getAttribute('folderUkid'))" th:folderUkid="${task2.ukid}" style="font-size: 14px; cursor: pointer;" class="card-title"  data-bs-toggle="modal" data-bs-target="#myModal">+ Add Sub Task <!-- <span th:text="${task2.ukid}"></span> --></a>
+
+							</div>
+							</div>
+						</div>	
+						</div>
+						
+					</div>
+                 </div>
+                <!-- <div class="container">
+ 				 <div class="row">
+   				 <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12"> class="col-6"
+   				 <div class="card" style="padding: 15px">
+   				 <div class="mb-2"> <b  style="font-size: 18px">Recent</b><span  style="float: right;">See all...</span></div>
+   				  
+					
+					 <div  style="font-size: 14px">
+					 <span  ><i class="bi bi-list-ul"></i>&nbsp;&nbsp;<b >List</b><small> .in Common task</small></span>
+					 <br>
+					  <span  ><i class="bi bi-justify-left"></i>&nbsp;&nbsp;<b >Common Task</b><small> .in Development Space</small></span>
+					  <br>
+					  <span ><i class="bi bi-justify-left"></i>&nbsp;&nbsp;<b >CGP Project</b><small> .in Aruns Teams Project</small></span>
+					 </div>
+					 
+      				</div></div>
+   				 <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12">class="col-6"
+   				  <div class="card" style="padding: 15px">
+   				 <div class="mb-2"><b  style="font-size: 18px">Docs</b><b style="float : right;">+</b></div>
+   				  
+				 	
+					 <div  style="font-size: 14px">
+					 <span ><i class="bi bi-file-earmark-text"></i>&nbsp;&nbsp;<b >Development Framework</b><small> .in Development Framework</small></span>
+					 <br>
+					  <span><i class="bi bi-file-earmark-text"></i>&nbsp;&nbsp;<b >LederShip View Doc</b><small> .in LederShip View Doc</small></span>
+					  <br><br>
+					 </div>
+				</div>
+               
+                </div>
+                
+                <div style="padding: 12px"> 
+                <div class="card" style="padding: 15px">
+                <b>Folders</b>
+                <br>
+                <div class="container">
+				  <div class="row"> th:each="fol : ${folder}"
+				    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" th:each="fol : ${folder}">
+				    <div class="card" style="padding: 15px; border: 1px solid black;">
+				     <span ><i class="bi bi-folder-fill"></i>&nbsp;&nbsp;<b th:text="${fol.folderName}">Devas Teams Project</b> </span>
+				     </div>
+				      </div>
+				   <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+				    <div class="card" style="padding: 15px; border: 1px solid black;" >
+				     <span ><i class="bi bi-folder-fill"></i>&nbsp;&nbsp;<b>Arun Teams Project</b> </span>
+				    </div>
+				      </div>
+				      
+				      <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+				    <div class="card" style="padding: 15px; border: 1px solid black;" >
+				     <span ><i class="bi bi-folder-fill"></i>&nbsp;&nbsp;<b>Others</b> </span>
+				    </div>
+				      </div>
+				  </div>
+				</div>
+                
+                </div>
+                </div>
+                
+                
+                 <div style="padding: 12px"> 
+                <div class="card" style="padding: 15px">
+                <b>Lists</b>
+                <br>
+                <div class="container" >
+				  <div class="row table-responsive">
+				    
+ Table with stripped rows
+              <table class="table datatable">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Progress</th>
+                    <th scope="col">Start</th>
+                    <th scope="col">End</th>
+                     <th scope="col">Priority</th>
+                      <th scope="col">Owner</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>Common Tasks</td>
+                    <td>
+
+               <div class="progress" style="height: 15px;">
+                <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+              2/3</div>
+
+                     </td>
+                    <td>Nov 1</td>
+                    <td>Nov 30</td>
+                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<b class="ri-flag-2-line"></b></td>
+                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<b class="ri-user-add-line"></b></td>
+                  </tr>
+                
+                </tbody>
+              </table>
+              End Table with stripped rows
+
+				  </div>
+				</div>
+                
+                </div>
+                </div>
+                </div>
+          </div>-->
+   
+   </div> 
+                
+                <!-- List Start -->               
+                <!-- <div class="tab-pane fade" id="bordered-profile" role="tabpanel" aria-labelledby="profile-tab">
+
+                 <div class="card" th:each="fold : ${folder}">
+                 <div class="card-body">
+                 <div class="card-header mt-2" style="background-color: white; padding: 0px;border-color:white;"><b class="bi bi-folder-fill">&nbsp;<span th:text="${fold.folderName}"> Arun Team Project</span>                
+                 </b><small style="float: right;" th:text="${fold.createdeDateTime}">01-01-2024</small></div>
+                 <span id="addTaskSpan"  style="cursor: pointer;"  data-bs-toggle="modal" data-bs-target="#addModel" onclick="putIdInputField(this.getAttribute('folderUkid'))" th:folderUkid="${fold.ukid}"><i class="ri-add-circle-fill">&nbsp;&nbsp;Add Task</i></span>
+                  
+						<div class="card" th:each="task2 : ${fold.addNewEntityTask}">
+						<div class="card-body mt-2">
+							<i style="color: #798eb3" class="bi bi-caret-down-fill"></i>&nbsp;<b  th:text="${task2.projectName}">CGD Project ...</b><br>
+							
+							<div class="mt-2">
+							<span id="statusId" style="cursor: pointer;"><i class="bi bi-caret-down ms-3"></i><span class="bi bi-record-circle ms-2"><span class="ms-2" th:text="${task2.status}">TO DO</span></span></span>
+							
+							<div class="ms-4">
+							<small style="font-size: 14px" class="card-title">Name</small>
+							<table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Assignee</th>
+                    <th scope="col">Due Date</th>
+                    <th scope="col">Priority</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><i class="bi bi-caret-down-fill"></i></th>
+                    <td style="padding-left: 0px"><i class="ri-focus-2-fill"></i> Requirement Gathering</td>
+                    <td><i class="ri-user-add-line"></i></td>
+                    <td>Mon</td>
+                    <td><i class="ri-flag-2-fill"></i> High</td>
+                  </tr>
+                  <tr th:each="sub : ${task2.addEntitySubTask}">
+                    <th scope="row"><input type="checkbox"></th>
+                    <td  class="ri-focus-2-fill"><span th:text="${sub.name}" style="padding-left: 2%"> Study Existing Application</span></td>
+                    <td class="ri-user-add-line"><span th:text="${sub.assignee}" style="padding-left: 2%"></span></td>
+                    <td th:text="${sub.dueDate}">Today</td>
+                    <td class="ri-flag-2-fill"><span th:text="${sub.priority}" style="padding-left: 2%"> Urgent</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><input type="checkbox"></th>
+                    <td  style="padding-left: 2%">Ashleigh Langosh</td>
+                    <td>Finance</td>
+                    <td>45</td>
+                    <td>2011-08-12</td>
+                  </tr>
+                  
+                </tbody>
+                
+              </table>
+              <a id="addSubTaskModel" onclick="putIdSubTask(this.getAttribute('folderUkid'))" th:folderUkid="${task2.ukid}" style="font-size: 14px; cursor: pointer;" class="card-title"  data-bs-toggle="modal" data-bs-target="#myModal">+ Add Sub Task <span th:text="${task2.ukid}"></span></a>
+
+							</div>
+							</div>
+						</div>	
+						</div>
+						
+					</div>
+                 </div>
+
+                </div> -->
+                <div class="tab-pane fade" id="bordered-contact" role="tabpanel" aria-labelledby="contact-tab">
+                
+               
+               <div class="container">
+ 				 <div class="row">
+						<div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
+							<div class="card-header" style="background-color: #A4A4A4; padding: 2px"></div>
+							<div class="card" style="padding: 15px">
+								<div class="mb-2">
+									<b>TO DO </b>&nbsp;&nbsp;<!-- <span style="border: 1px solid #adb5bd;  border-radius: 40%;">&nbsp;3&nbsp;</span> -->
+								</div>
+
+							</div>
+							
+							<div th:each="fold : ${folder}">
+                            <div  th:each="addTask : ${fold.addNewEntityTask}" th:if="${addTask.status == 'TO DO'}">
+							<div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span th:text="${fold.folderName}">Arun Tean Project </span> <!-- > <span th:text="${addTask.projectName}">CGD Project</span> --></small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px"  th:text="${addTask.projectName}">Requirement Gathering</b><br>
+									<input type="hidden" id="todo" th:value="${addTask.startDate}">
+									<span><i style="color: red; font-size: 12px" class="ri-flag-2-fill"></i><small style="font-size: 11px"  th:text="${addTask.startDate}"> Mon</small></span>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div>
+                        </div>
+                        </div>
+						<!-- 	<div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px">Arun Tean Project > Leadership Speaker</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Show Demo</b>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+							
+							
+							<!-- <div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span style="color: green;">&#10687;</span> Common Tasks</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Consultancy Renewal</b>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+
+						</div>
+
+
+
+						<div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
+   				 <div class="card-header" style="background-color: blue; padding: 2px"></div>
+   				  <div class="card" style="padding: 15px">
+   				 <div class="mb-2"><b>IN PROGRESS</b>&nbsp;&nbsp;<!-- <span style="border: 1px solid #adb5bd;  border-radius: 40%;">&nbsp;1&nbsp;</span> --></div>
+   				  
+				</div>    
+				
+				          <!--  <div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px">Arun Tean Project > Leadership Speaker</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Discuss with PRCC</b>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+					<div th:each="fold : ${folder}">
+                            <div  th:each="addTask : ${fold.addNewEntityTask}" th:if="${addTask.status == 'IN PROGRESS'}">
+							<div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span th:text="${fold.folderName}">Arun Tean Project </span> <!-- > <span th:text="${addTask.projectName}">CGD Project</span> --></small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px"  th:text="${addTask.projectName}">Requirement Gathering</b><br>
+									<!-- <span><i style="color: red; font-size: 12px" class="ri-flag-2-fill"></i><small style="font-size: 11px"  th:text="${addTask.startDate}"> Mon</small></span> -->
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div>
+                        </div>
+                        </div>
+				
+				
+				           
+                </div>
+                
+                 <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
+                 <div class="card-header" style="background-color: #FFBF01; padding: 2px"></div>
+   				  <div class="card" style="padding: 15px;">
+   				 <div class="mb-2"><b>ON HOLD</b>&nbsp;&nbsp;<!-- <span style="border: 1px solid #adb5bd;  border-radius: 40%;">&nbsp;1&nbsp;</span> --></div>
+   				  
+				</div>  
+				
+				           <!--  <div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px">Arun Tean Project > Leadership Speaker</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Develop Design</b>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+				<div th:each="fold : ${folder}">
+                            <div  th:each="addTask : ${fold.addNewEntityTask}" th:if="${addTask.status == 'ON HOLD'}">
+							<div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span th:text="${fold.folderName}">Arun Tean Project </span> <!-- > <span th:text="${addTask.projectName}">CGD Project</span> --></small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px"  th:text="${addTask.projectName}">Requirement Gathering</b><br>
+									<!-- <span><i style="color: red; font-size: 12px" class="ri-flag-2-fill"></i><small style="font-size: 11px"  th:text="${addTask.startDate}"> Mon</small></span> -->
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div>
+                        </div>
+                        </div>			
+				
+				
+				            
+                </div>
+                
+                 <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
+                 <div class="card-header" style="background-color: green; padding: 2px"></div>
+   				  <div class="card" style="padding: 15px">
+   				 <div class="mb-2"><b>COMPLETE</b>&nbsp;&nbsp;<!-- <span style="border: 1px solid #adb5bd;  border-radius: 40%;">&nbsp;4&nbsp;</span> --></div>
+   				  
+				</div>  
+				
+			            	<!-- <div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px">Arun Tean Project > CGD Project</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Discuss with Amol</b><br>
+									<span><i style="color: red; font-size: 12px" class="ri-flag-2-fill"></i><small style="font-size: 11px"> 2 Day ago</small></span>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+							
+							<div th:each="fold : ${folder}">
+                            <div  th:each="addTask : ${fold.addNewEntityTask}" th:if="${addTask.status == 'COMPLETE'}">
+							<div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span th:text="${fold.folderName}">Arun Tean Project </span> <!-- > <span th:text="${addTask.projectName}">CGD Project</span> --></small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px"  th:text="${addTask.projectName}">Requirement Gathering</b><br>
+									<span><i style="color: red; font-size: 12px" class="ri-flag-2-fill"></i><small style="font-size: 11px" id="startDate"  th:text="${addTask.startDate}"> Mon</small></span>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div>
+                        </div>
+                        </div>
+							
+							<!-- <div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px">Arun Tean Project > CGD Project</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Frome a Development Team</b><br>
+									<span><i style="color: #01FFFF; font-size: 12px" class="ri-flag-2-fill"></i><small style="font-size: 11px"> 2 Day ago</small></span>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+							
+							<!-- <div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span style="color: green;">&#10687;</span> Common Tasks</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Show Design of HP Task to CGS (I/C) HR</b>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div>   
+							
+							<div class="card">
+							<div class="card-body">
+							<div class="card-header" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"><span style="color: green;">&#10687;</span> Common Tasks</small></div>
+								<div class="mb-2">
+									<b style="font-size: 12px">Prepare Document For FTCs</b>
+								</div>
+								
+								<div class="card-footer" style="background-color: white; padding: 0px;border-color:white;"><small style="font-size: 10px"> + ADD SUBTASK</small></div>
+                            </div>
+							</div> -->
+							          
+                </div>
+                
+              <!--   <div style="padding: 12px"> 
+                
+                
+                
+                 <div style="padding: 12px"> 
+                <div class="card" style="padding: 15px">
+                
+                
+                </div>
+                </div>
+                </div> -->
+          </div>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+                </div>
+                </div>
+                 <div class="tab-pane fade" id="bordered-app1" role="tabpanel" aria-labelledby="app1-tab">
+                 <!--  Nesciunt totam et. Consequuntur magnam aliquid eos nulla dolor iure eos quia. Accusantium distinctio omnis et atque fugiat. Itaque doloremque aliquid sint quasi quia distinctio similique. Voluptate nihil recusandae mollitia dolores. Ut laboriosam voluptatum dicta. -->
+               
+               
+                             <!-- <div class="header">
+           
+            <p>A test that shows Calendar.js working, with options to test some of the public functions.</p>
+        </div> -->
+
+        <div class="contents">
+        <div class="card">
+           <div id="myCalendar" style="max-width: 100%;">
+                <p>Some data that should be cleared.</p>
+            </div> 
+            <br>
+
+           <!--  <h2>Calendar Container:</h2>
+            <button onclick="document.getElementById( 'myCalendar' ).style.maxWidth = 'none';">Remove Max-Width</button>
+    
+            <h2>Navigation:</h2>
+            <button onclick="calendarInstance.moveToPreviousMonth();">Previous Month</button>
+            <button onclick="calendarInstance.moveToNextMonth();">Next Month</button>
+            <button onclick="calendarInstance.moveToPreviousYear();">Previous Year</button>
+            <button onclick="calendarInstance.moveToNextYear();">Next Year</button>
+            <button onclick="console.log( calendarInstance.getCurrentDisplayDate() );">Get Current Display Date</button>
+            <button onclick="setCurrentDisplayDate();">Set Current Display Date</button>
+            <br>
+    
+            <h2>Events:</h2>
+            <button onclick="setEvents();">Set Events</button>
+            <button onclick="removeEvent();">Remove Event</button>
+            <button onclick="calendarInstance.clearEvents();">Clear Events</button>
+            <button onclick="console.log( calendarInstance.getEvent( '1234-5678-9' ) );">Get Event</button>
+            <button onclick="calendarInstance.removeExpiredEvents();">Remove Expired Events</button>
+            <br>
+
+            <h2>Groups:</h2>
+            <button onclick="console.log( calendarInstance.getAllGroups() );">Get All Groups</button>
+            <button onclick="calendarInstance.clearAllGroups();">Clear All Groups</button>
+            <button onclick="calendarInstance.removeGroup( 'Group 1' );">Remove Group</button>
+            <br>
+
+            <h2>Internal Clipboard:</h2>
+            <button onclick="calendarInstance.setClipboardEvent( getCopiedEvent() );">Set Clipboard Event</button>
+            <button onclick="console.log( calendarInstance.getClipboardEvents() );">Get Clipboard Events</button>
+            <button onclick="calendarInstance.clearClipboard();">Clear Clipboard</button>
+            <br>
+
+            <h2>Additional Data:</h2>
+            <button onclick="console.log( calendarInstance.getVersion() );">Get Version</button>
+            <button onclick="console.log( calendarInstance.getId() );">Get ID</button>
+            <button onclick="console.log( calendarInstance.isBusy() );">Is Busy</button>
+            <br>
+
+            <h2>Options:</h2>
+            <button onclick="setOptions();">Set Options</button>
+            <button onclick="setSearchOptions();">Set Search Options</button>
+            <button onclick="onlyDotsDisplay();">Set Options (only dots display)</button>
+            <button onclick="turnOnEventNotifications();">Turn On Event Notifications</button>
+            <br />
+
+            <h2>Options (holidays):</h2>
+            <button onclick="addNewHolidays();">Add Holidays</button>
+            <button onclick="removeNewHolidays();">Remove Holidays</button>
+            <button onclick="console.log( calendarInstance.getHolidays() );">Get Holidays</button>
+            <br />
+
+            <h2>Event Types:</h2>
+            <button onclick="addEventType();">Add Event Type</button>
+            <button onclick="removeEventType();">Remove Event Type</button>
+            <br />
+    
+            <h2>Main Controls:</h2>
+            <button onclick="calendarInstance.turnOnFullScreen();">Turn On Full-Screen Mode</button>
+            <button onclick="calendarInstance.turnOffFullScreen();">Turn Off Full-Screen Mode</button>
+            <button onclick="console.log( calendarInstance.isFullScreenActivated() );">Is Full-Screen Activated</button>
+            <button onclick="calendarInstance.startTheAutoRefreshTimer();">Start Auto-Refresh Timer</button>
+            <button onclick="calendarInstance.stopTheAutoRefreshTimer();">Stop Auto-Refresh Timer</button>
+            <button onclick="calendarInstance.destroy();">Destroy</button> -->
+        </div>
+</div>
+       <!--  <div class="contents">
+            <div id="myCalendar" style="max-width: 800px;">
+                <p>Some data that should be cleared.</p>
+            </div>
+            <br>
+
+           
+        </div> -->
+               
+               
+                </div>
+                
+                <!-- Table -->
+                <div class="tab-pane fade" id="bordered-app2" role="tabpanel" aria-labelledby="app2-tab">
+
+<div class="container" >
+				  <div class="row table-responsive">
+				    
+ <!-- Table with stripped rows -->
+              <table class="table datatable" style="max-width: 200%; width: 200%">
+                <thead style="border-width: 1px ">
+                  <tr>
+                    <th scope="col">#&nbsp;&nbsp;</th>
+                    <th scope="col" style="padding-left: 0px"><i class="ri-account-pin-circle-line"></i> NAME</th>
+                    <th scope="col"><i class="bi bi-joystick"></i> STATUS</th>
+                    <th scope="col"><i class="bi bi-calendar4-event"></i> DUE DATE</th>
+                    <th scope="col"><i class="ri-flag-2-line"></i> PRIORITY</th>
+                     <th scope="col"><i class="ri-group-fill"></i> ASSIGNEE</th>
+                      <th scope="col"><i class="ri-group-fill"></i> CREATED BY</th>
+                      
+                       <th scope="col"><i class="bi bi-calendar4-event"></i> DATE CLOSED</th>
+                       <th scope="col"><i class="bi bi-calendar4-event"></i> DATE UPDATED</th>
+                       <th scope="col"><i class="bi bi-calendar4-event"></i> DATE CREATED</th>
+                       <th scope="col"><i class="bi bi-calendar4-event"></i> DATE DONE</th>
+                       <th scope="col"><i class="bi bi-calendar4-event"></i> START DATE</th>
+                            
+                  </tr>
+                </thead>
+                <tbody>
+								<!-- <tr>
+									<th scope="row">1</th>
+									<td>Discussion with Amol</td>
+									<td><span style="background-color: green; color:white; border-radius: 5px">&nbsp;COMPLETE&nbsp;</span></td>
+									<td>2 day ago</td>
+									<td><b style="color: red" class="ri-flag-2-fill"></b></td>
+									<td>Ashish</td>
+									<td>Ashish</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>4 day ago</td>
+								</tr>
+								
+								<tr>
+									<th scope="row">2</th>
+									<td>From a Development Team</td>
+									<td><span style="background-color: green; color:white; border-radius: 5px">&nbsp;COMPLETE&nbsp;</span></td>
+									<td>2 day ago</td>
+									<td><b style="color: #3498DB" class="ri-flag-2-fill"></b></td>
+									<td>Ashish</td>
+									<td>Ashish</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>9 day ago</td>
+								</tr>
+								
+								<tr>
+									<th scope="row">3</th>
+									<td>Requirement Gathering</td>
+									<td><span style="background-color: green; color:white; border-radius: 5px">&nbsp;COMPLETE&nbsp;</span></td>
+									<td>2 day ago</td>
+									<td><b style="color: #F39C12" class="ri-flag-2-fill"></b></td>
+									<td>Ashish</td>
+									<td>Ashish</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>5 day ago</td>
+								</tr>
+								
+								<tr>
+									<th scope="row">4</th>
+									<td>Discuss with PRCC</td>
+									<td><span style="background-color: #E5E8E8;  border-radius: 5px">&nbsp;TO DO&nbsp;</span></td>
+									<td>2 day ago</td>
+									<td><b   class="ri-flag-2-line"></b></td>
+									<td>Ashish</td>
+									<td>Ashish</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>7 day ago</td>
+								</tr>
+								
+								<tr>
+									<th scope="row">5</th>
+									<td>Develop Design</td>
+									<td><span style="background-color: blue; color:white; border-radius: 5px">&nbsp;IN PROGRESS&nbsp;</span></td>
+									<td>2 day ago</td>
+									<td><b   class="ri-flag-2-line"></b></td>
+									<td>Ashish</td>
+									<td>Ashish</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>1 day ago</td>
+								</tr>
+								
+								<tr>
+									<th scope="row">6</th>
+									<td>Show Demo</td>
+									<td><span style="background-color: #F5B041; color:white; border-radius: 5px">&nbsp;ON HOLD&nbsp;</span></td>
+									<td>2 day ago</td>
+									<td><b   class="ri-flag-2-line"></b></td>
+									<td>Ashish</td>
+									<td>Ashish</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>Today</td>
+									<td>8 day ago</td>
+								</tr> -->
+
+							</tbody>
+              </table> 
+              <!-- End Table with stripped rows -->
+
+				  </div>
+				</div>
+
+                </div>
+              </div><!-- End Bordered Tabs -->
+
+
+								
+										<!-- Button trigger modal -->
+					<!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+					  Launch demo modal
+					</button> -->
+					
+					<!-- Modal -->
+					<div class="modal fade " id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+					  <div class="modal-dialog modal-lg">
+					    <div class="modal-content">
+					      <div class="modal-header" style="border-bottom: 0px">
+					       <!--  <h1 class="modal-title fs-5" id="exampleModalLabel">Add Task</h1> -->
+					        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					      </div>
+					      <div class="modal-body">
+									       
+				                               
+				              <!-- Default Tabs -->
+				              <ul class="nav nav-tabs" id="myTab" role="tablist">
+				                <li class="nav-item" role="presentation">
+				                  <button class="nav-link" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="false" tabindex="-1">Task</button>
+				                </li>
+				                <li class="nav-item" role="presentation">
+				                  <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false" tabindex="-1">Doc</button>
+				                </li>
+				                <li class="nav-item" role="presentation">
+				                  <button class="nav-link active" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="true">Remainder</button>
+				                </li>
+				              </ul>
+				              <div class="tab-content pt-2" id="myTabContent">
+				                <div class="tab-pane fade" id="home" role="tabpanel" aria-labelledby="home-tab">
+
+                              <div class="row">
+                               <div class="col-lg-2"> 
+                                <div class="card" style="border: 1px solid #9c9fa3;">
+                                   <span>&nbsp;&nbsp;<i class="ri-checkbox-circle-fill"> Task</i></span>
+                                  </div>
+                               </div>
+                                <div class="col-lg-2"> 
+                                 <div class="card" style="border: 1px solid #9c9fa3;">
+                                   <span>&nbsp;&nbsp;<i class="ri-list-check"> Project 2</i></span>
+                                    </div>
+                                </div>
+                              </div>
+
+                               <h1>Task Name</h1>
+                               Prepare Presentation on AI/ML<br><br>
+                               
+                               
+                              <div class="row">
+                               <div class="col-lg-3"> 
+                                <div class="card" style="border: 1px solid #9c9fa3;">
+                                   <span>&nbsp;&nbsp;<i class="bx bxs-book-add"></i> <small>
+									<select   aria-label="Default select example">
+									                      <option selected="">Select Status</option>
+									                      <option value="1">TO DO</option>
+									                      <option value="2">IN PROGRESS</option>
+									                      <option value="3">COMPLETE</option>
+									                    </select>
+									
+									</small></span>
+                                  </div>
+                               </div>
+                                <div class="col-lg-2"> 
+                                 <div class="card" style="border: 1px solid #9c9fa3;">
+                                   <span>&nbsp;&nbsp;<i class="ri-group-fill"> Assignee</i></span>
+                                    </div>
+                                </div>
+                                 <div class="col-lg-4"> 
+                                 <div class="card" style="border: 1px solid #9c9fa3;">
+                                   <span><!--<i > class="bx bxs-calendar" </i>--> <input type="date" id="dueDate" name="dueDate"> Due Date</span>
+                                    </div>
+                                </div>
+                                 <div class="col-lg-2"> 
+                                 <div class="card" style="border: 1px solid #9c9fa3;">
+                                   <span>&nbsp;&nbsp;<i class="ri-flag-2-line"> Priority</i></span>
+                                    </div>
+                                </div>
+                              </div>
+
+				                </div>
+				                <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+				                  Nesciunt totam et. Consequuntur magnam aliquid eos nulla dolor iure eos quia. Accusantium distinctio omnis et atque fugiat. Itaque doloremque aliquid sint quasi quia distinctio similique. Voluptate nihil recusandae mollitia dolores. Ut laboriosam voluptatum dicta.
+				                </div>
+				                <div class="tab-pane fade active show" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+				                  Saepe animi et soluta ad odit soluta sunt. Nihil quos omnis animi debitis cumque. Accusantium quibusdam perspiciatis qui qui omnis magnam. Officiis accusamus impedit molestias nostrum veniam. Qui amet ipsum iure. Dignissimos fuga tempore dolor.
+				                </div>
+				              </div><!-- End Default Tabs -->
+				 
+
+
+					      </div>
+					      <div class="modal-footer">
+					      <a style="font-size: 20px; cursor: pointer;" class="ri-attachment-line"></a>
+					      <a style="font-size: 20px; cursor: pointer;" class="bx bx-bell"></a>56 &nbsp;&nbsp;
+					       <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>  -->
+					        <button type="button" class="btn btn-primary">Create Task <i class="bi bi-chevron-down"></i></button>
+					      </div>
+					    </div>
+					  </div>
+					</div>
+					
+					
+					
+					 
+					
+					<!-- Modal -->
+					<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+					  <div class="modal-dialog">
+					    <div class="modal-content">
+					      <div class="modal-header">
+					        <h5 class="modal-title" id="staticBackdropLabel">Create New Workspace</h5>
+					        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					      </div>
+					       <form th:action="@{/saveCreatedTask}" method="post"><!--  th:object="${createdTask}" -->
+					       <input type="hidden" name="ukidNumber" id="ukidNumber" value="">
+					       
+ 					      <div class="modal-body">
+			                <div class="row mb-3">
+			                  <label class="col-sm-3 col-form-label">Board</label>
+			                  <div class="col-sm-9">
+			                   <input type="text" name="bordName" id="bordName" class="form-control" value="" required="required" autocomplete="off">
+			                </div>
+			                </div>
+			                
+			                 <div class="row mb-3">
+			                  <label class="col-sm-3 col-form-label">Workspace</label>
+			                  <div class="col-sm-9">
+			                   <input type="text" name="workSpaceName" id="workSpaceName"  value="" class="form-control" required="required"  autocomplete="off">			                  
+			                  </div>
+			                </div>
+			                 <div class="row mb-3">
+			                  <label class="col-sm-3 col-form-label">Folder</label>
+			                  <div class="col-sm-9">
+			                  <input type="text" name="folderName"  id="folderName" value="" class="form-control" required="required"  autocomplete="off">
+			                  
+			                  </div>
+			                </div>
+					      </div>
+					      
+					      <div class="modal-footer">
+					      <input type="reset"  class="btn btn-danger">
+					        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> 
+					        <input type="submit" value="Submit" class="btn btn-primary"> 
+					      </div></form>
+					    </div>
+					  </div>
+					</div>
+					
+					  <!-- ------- Add Model--------- -->
+					  <!-- Modal -->
+					<div class="modal fade" id="addModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+					  <div class="modal-dialog">
+					    <div class="modal-content">
+					      <div class="modal-header">
+					        <h5 class="modal-title" id="staticBackdropLabel">Add Task</h5>
+					        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					      </div>
+				
+						<form th:action="@{/addNewTask}" method="post"> 
+						<input type="text" name="createdId" id="ukid" value="">
+				     <div class="modal-body">
+ 				
+                <div class="row mb-3">
+                  <label for="inputText" class="col-sm-4 col-form-label">Project Name</label>
+                  <div class="col-sm-8">
+                   <input type="text" name="projectName" class="form-control"> 
+                   <!--  <select class="form-select" name="projectName" required="required" aria-label="Default select example">
+                      <option value="" selected="">Select project</option>
+                      <option>CGD Project</option>
+                       <option>Leadership Speaks</option>
+                      <option>Printer for SAP</option>
+                      <option>Risk Mgmt</option> 
+                    </select> -->
+                  </div>
+                </div>
+                
+                 <div class="row mb-3">
+                  <label for="inputDate" class="col-sm-4 col-form-label">Start Date</label>
+                  <div class="col-sm-8">
+                    <input type="date" name="startDate" class="form-control" required="required">
+                  </div>
+                </div>
+                
+                 <div class="row mb-3">
+                  <label for="inputDate" class="col-sm-4 col-form-label">End Date</label>
+                  <div class="col-sm-8">
+                    <input type="date" name="endDate" class="form-control" required="required">
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <label class="col-sm-4 col-form-label">Status</label>
+                  <div class="col-sm-8">
+                    <select class="form-select" name="status" required="required" aria-label="Default select example">
+                      <option value="" selected="">Select status</option>
+                      <option value="TO DO">To Do</option>
+                      <option value="IN PROGRESS">In Progress</option>
+                      <option value="COMPLETE">Complete</option>
+                      <option value="ON HOLD">On Hold</option>
+                    </select>
+                  </div>
+                </div>
+                
+ 
+                <div class="row mb-3">
+                  <label for="inputText" class="col-sm-4 col-form-label">Priority</label>
+                  <div class="col-sm-8">
+                   <!--  <input type="text" name="priority" class="form-control" required="required"> -->
+                    <select class="form-select" name="priority" required="required" aria-label="Default select example">
+                      <option value="" selected="">Select Priority</option>
+                      <option value="NORMAL">Normal</option>
+                      <option value="LOW">Low</option>
+                      <option value="HIGH">High</option>
+                      <option value="URGENT">Urgent</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="row mb-3" >
+                  <label for="inputText" class="col-sm-4 col-form-label">Owner</label>
+                  <div class="col-sm-8">
+                  <input type="text" name="owner" id="owner" list="employeeOptions" class="form-control" required="required" autocomplete="off">
+                         <datalist id="employeeOptions">
+
+                            </datalist>
+                   <!--  <input type="text" name="owner" class="form-control" required="required"> -->
+                   <!-- <select class="form-select js-example-basic-single" name="owner" required="required" aria-label="Default select example">
+                      <option value="" selected="">Select</option>
+                      <option class="" th:each="mst : ${master}"  th:text="${mst.empId}+' ~ '+${mst.empName}">TO DO</option>
+                     
+                    </select> -->
+                   
+                  </div>
+                </div>
+                
+                <div class="row mb-3">
+                  <label for="inputText" class="col-sm-4 col-form-label">Observer</label>
+                  <div class="col-sm-8">
+                    <input type="text" name="observer" id="observer" list="employeeOptions2" class="form-control" required="required" autocomplete="off">
+<datalist id="employeeOptions2"></datalist>
+                  </div>
+                </div>
+              
+                <div class="row mb-3">
+                  <label for="inputNumber" class="col-sm-4 col-form-label">File Upload</label>
+                  <div class="col-sm-8">
+                    <input class="form-control"   type="file" >
+                  </div>
+                </div>
+              
+
+            
+					
+					      </div>
+					      <div class="modal-footer">
+					        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					        <input type="submit" value="Save" class="btn btn-primary"> 
+					      </div>
+					    </form>    
+					    </div>
+					  </div>
+					</div>
+
+  <!-- ------- Add Sub Task List Model--------- -->
+		<!-- Modal -->
+		<!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+			data-bs-target="#myModal">Launch Demo Modal</button> -->
+
+		<!-- Modal -->
+		<div class="modal fade" id="myModal" tabindex="-1"
+			aria-labelledby="myModalLabel" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"
+							aria-label="Close"></button>
+					</div>
+             <form th:action="@{/addSubTask}" method="post">		
+             <input type="text" name="refId" id="ukid1" value="">	
+					<div class="modal-body">
+
+                    <div class="modal-body">
+                <div class="row mb-3">
+                  <label for="inputText" class="col-sm-4 col-form-label">Name</label>
+                  <div class="col-sm-8">
+                    <input type="text" name="name" class="form-control" required="required">  
+                 
+                  </div>
+                </div>
+                
+                 <div class="row mb-3">
+                  <label for="inputDate" class="col-sm-4 col-form-label">Assignee</label>
+                  <div class="col-sm-8">
+                   <input type="text" name="assignee" id="assignee" list="employeeOptions3" class="form-control" required="required" autocomplete="off">
+<datalist id="employeeOptions3"></datalist>
+                  </div>
+                </div>
+                
+                 <div class="row mb-3">
+                  <label for="inputDate" class="col-sm-4 col-form-label">Due Date</label>
+                  <div class="col-sm-8">
+                    <input type="date" name="dueDate" class="form-control" required="required">
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="inputText" class="col-sm-4 col-form-label">Priority</label>
+                  <div class="col-sm-8">
+                    <!-- <input type="text" name="priority" class="form-control" required="required"> -->
+                    <select class="form-select" name="priority" required="required" aria-label="Default select example">
+                      <option value="" selected="">Select Priority</option>
+                      <option value="NORMAL">Normal</option>
+                      <option value="LOW">Low</option>
+                      <option value="HIGH">High</option>
+                      <option value="URGENT">Urgent</option>
+                    </select>
+                  </div>
+                </div>               
+  					      </div>
+
+                    </div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary"
+							data-bs-dismiss="modal">Close</button>
+						<input type="submit" value="Save" class="btn btn-primary">
+							 
+					</div>
+				</form>	
+				</div>
+			</div>
+		</div>
+		
+		<input type="text" name="owner1" id="owner1" list="employeeOptions1" class="form-control" required="required">
+<datalist id="employeeOptions1"></datalist>
+
+		
+	</section>
+
+
+</body>
+</html>

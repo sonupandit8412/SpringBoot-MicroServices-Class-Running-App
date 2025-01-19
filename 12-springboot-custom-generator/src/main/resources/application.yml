@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    password: MYDB
+    url: jdbc:oracle:thin:@localhost:1521/orcl
+    username: MYDB
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

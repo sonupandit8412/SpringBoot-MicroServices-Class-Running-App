@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:fragment="layout(content)">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>HPCL</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="img/favicon.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="vendor/quill/quill.snow.css" rel="stylesheet">
+  <link href="vendor/quill/quill.bubble.css" rel="stylesheet">
+  <link href="vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="vendor/simple-datatables/style.css" rel="stylesheet">  
+
+  <!-- Template Main CSS File -->
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/calendar.js.css" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/select2.min.css}" type="text/css" />
+
+<!-- Include Select2 CSS -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" integrity="sha256-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1ZlQvpkDf0=" crossorigin="anonymous" />
+ -->
+
+<style type="text/css">
+
+ /* Initially hide all options with the "hide" class */
+  #employeeOptions1 option.hide {
+    display: none;
+  }
+
+.select2-search__field {
+    z-index: 1000000; /* Adjust as needed */
+}
+
+ .select2-container {
+        z-index: 1000000; /* You can adjust this value as needed */
+    }
+
+th {
+  font-size: 14px;
+}
+
+td {
+  font-size: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a th:href="@{/home}" class="logo d-flex align-items-center">
+        <img src="img/logo.png" alt="" style="max-height: 36px">
+        <span class="d-none d-lg-block"><!-- NiceAdmin --></span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+
+   <!--  <div class="search-bar">
+      <form class="search-form d-flex align-items-center" method="POST" action="#">
+        <input type="text" name="query" placeholder="Search" title="Enter search keyword">
+        <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+      </form>
+    </div> --><!-- End Search Bar -->
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <li class="nav-item d-block d-lg-none">
+          <a class="nav-link nav-icon search-bar-toggle " href="#">
+            <i class="bi bi-search"></i>
+          </a>
+        </li><!-- End Search Icon-->
+
+        <li class="nav-item dropdown">
+
+         <!--  <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-bell"></i>
+            <span class="badge bg-primary badge-number">4</span>
+          </a> --><!-- End Notification Icon -->
+
+          <!-- <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
+            <li class="dropdown-header">
+              You have 4 new notifications
+              <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View all</span></a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li class="notification-item">
+              <i class="bi bi-exclamation-circle text-warning"></i>
+              <div>
+                <h4>HpTask</h4>
+                <p>Location and Overview: Hindustan Petroleum Corporation Ltd (Regional Office)
+                 in LPG Road, Secunderabad, Hyderabad
+                 is a top player in the category in the ...</p>
+                <p>30 min. ago</p>
+              </div>
+            </li>
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+           
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+           
+            <li class="dropdown-footer">
+              <a href="#">Show all notifications</a>
+            </li>
+
+          </ul> --><!-- End Notification Dropdown Items -->
+
+        </li><!-- End Notification Nav -->
+
+        <!-- <li class="nav-item dropdown">
+
+          <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-chat-left-text"></i>
+            <span class="badge bg-success badge-number">3</span>
+          </a>End Messages Icon
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
+            <li class="dropdown-header">
+              You have 3 new messages
+              <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View all</span></a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li class="message-item">
+              <a href="#">
+                <img src="img/user.jpg" alt="" class="rounded-circle">
+                <div>
+                  <h4>xyz</h4>
+                  <p>Location and Overview: Hindustan Petroleum Corporation Ltd (Regional Office) in 
+                  LPG Road, Secunderabad, Hyderabad is a top player in the category in the ...</p>
+                  <p>4 hrs. ago</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+             
+            
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li class="dropdown-footer">
+              <a href="#">Show all messages</a>
+            </li>
+
+          </ul>End Messages Dropdown Items
+
+        </li> --><!-- End Messages Nav -->
+
+        <li class="nav-item dropdown pe-3">
+
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="img/user.jpg" alt="Profile" class="rounded-circle">
+            <span class="d-none d-md-block dropdown-toggle ps-2" th:text="${session.userName}">Saurabh Katiyar</span>
+          </a><!-- End Profile Iamge Icon -->
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>Saurabh Katiyar</h6>
+              <span>Senior Manager</span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#">
+                <i class="bi bi-gear"></i>
+                <span>Account Settings</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="#">
+                <i class="bi bi-question-circle"></i>
+                <span>Need Help?</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" th:href="@{/login}">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+
+          </ul><!-- End Profile Dropdown Items -->
+        </li><!-- End Profile Nav -->
+
+      </ul>
+    </nav><!-- End Icons Navigation -->
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+		<li class="nav-item">
+        <a class="nav-link collapsed" th:href="@{/overview}">
+          <i class="ri-home-8-line"></i>
+          <span>Home</span>
+        </a>
+       </li>
+<!--  -->
+        <li class="nav-item" style="cursor: pointer;">
+        <a class="nav-link collapsed" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+          <i class="bx bxs-folder-plus"></i>
+          <span>Create Board</span>
+        </a>
+       </li>
+
+       <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#forms-nav" data-bs-toggle="collapse" href="#" aria-expanded="false">
+          <i class="bi bi-journal-text"></i><span>Forms</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="forms-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav" style="">
+          <li>
+            <a th:href="@{/under_process}">
+              <i class="bi bi-circle"></i><span>Form Elements</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{/under_process}">
+              <i class="bi bi-circle"></i><span>Form Layouts</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{/under_process}">
+              <i class="bi bi-circle"></i><span>Form Editors</span>
+            </a>
+          </li>
+          <li>
+            <a th:href="@{/under_process}">
+              <i class="bi bi-circle"></i><span>Form Validation</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+ 	<!-- 	<li class="nav-item">
+        <a class="nav-link collapsed" th:href="@{/under_process}">
+          <i class="bi bi-journal-text"></i>
+          <span>Docs</span>
+        </a>
+       </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" th:href="@{/under_process}">
+          <i class="bi bi-grid"></i>
+          <span>Dashboards</span>
+        </a>
+      </li> 
+  <li class="nav-heading">Spaces</li>
+  
+       <li class="nav-item">
+        <a class="nav-link collapsed" th:href="@{/under_process}">
+          <i class="bi bi-snow3"></i>
+          <span>Everything</span>
+        </a>
+       </li> -->
+  
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" th:href="@{/page}">
+          <!-- <i class="bi bi-circle-half"></i> --><B style="background-color: #D6EAF8; border-radius: 5px">&nbsp;D&nbsp;</B><span> &nbsp;&nbsp;Development Space</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+					<li th:each="fol : ${folder}"><a data-bs-toggle="collapse"  href="#arunsTeamsProjectDropdown" role="button" aria-expanded="false" aria-controls="arunsTeamsProjectDropdown">
+                    <i style="font-size: 20px" class="bi bi-folder2-open"></i><span th:text="${fol.folderName}">Aruns Teams Project</span>
+          <span class="toggle-indicator ms-auto" style="font-size: 20px">+</span>
+           </a>
+						 <ul  style="padding-left: 0.8rem" class="collapse" id="arunsTeamsProjectDropdown">
+							<li><a th:href="@{/home}"><span class="bi bi-list-ul"></span>&nbsp;&nbsp;CGD Project<span class="ms-auto">1</span></a></li>
+							<li><a href="#"><span class="bi bi-list-ul"></span>&nbsp;&nbsp;Leadership Speaks<span class="ms-auto">3</span></a></li>
+							<li><a href="#"><span class="bi bi-file-earmark-text"></span>&nbsp;&nbsp;Development Framework</a></li>
+							<li><a href="#"><span class="bi bi-list-ul"></span>&nbsp;&nbsp;Other</a></li>
+						</ul>  </li>
+
+
+		
+        
+           <!-- <li>
+            <a href="#">
+              <i style="font-size: 20px" class="bi bi-folder2-open"></i><span>Devas Teams Project</span>
+            </a>
+          </li> -->
+           <li>
+            <a href="#">
+              <i style="font-size: 20px; color: green;" class="bi bi-list-ul"></i><span>&nbsp;Common Tasks</span>
+            </a>
+          </li>
+          
+        </ul>
+      </li><!-- End Components Nav -->
+
+    
+ 			
+     <!--  <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#tables-nav" data-bs-toggle="collapse"  th:href="@{/under_process}">
+          <i class="bi bi-layout-text-window-reverse"></i><span>View All Spaces</span>
+        </a></li> -->
+      
+
+    </ul>
+
+  </aside><!-- End Sidebar-->
+
+  <main id="main" class="main">
+
+   
+
+    <section class="section dashboard">
+      <div class="row">
+
+   
+   <div class="card">
+            <div class="card-body">
+            
+             <div th:replace="${content}"></div>
+            
+            
+             </div></div>
+   
+   
+   
+   
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+    <div class="copyright">
+      &copy; Copyright <strong><span>HPCL</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+     
+      Designed by <a href="https://hpcl.com/">HPCL</a>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+<script>
+
+//Select the link and toggle indicator
+const dropdownLink = document.querySelector('a[href="#arunsTeamsProjectDropdown"]');
+const toggleIndicator = dropdownLink.querySelector('.toggle-indicator');
+
+// Toggle the indicator when the link is clicked
+dropdownLink.addEventListener('click', () => {
+	//window.location.href="/home";
+  toggleIndicator.textContent = dropdownLink.classList.contains('collapsed') ? '+' : '-';
+});
+
+</script>
+
+<script src="js/bootstrap.js"></script>
+<script src="js/bootstrap.min.js"></script>
+  <!-- Vendor JS Files -->
+  <script src="vendor/apexcharts/apexcharts.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/chart.js/chart.umd.js"></script>
+  <script src="vendor/echarts/echarts.min.js"></script>
+  <script src="vendor/quill/quill.min.js"></script>
+  <script src="vendor/simple-datatables/simple-datatables.js"></script> 
+  <!-- <script src="vendor/tinymce/tinymce.min.js"></script>
+   <script src="vendor/php-email-form/validate.js"></script>  -->
+
+  <!-- Template Main JS File -->
+  <script src="js/main.js"></script>
+  <script src="js/calendar.js"></script>
+<script src="js/exCalander.js"></script>
+
+	 <script th:src="@{/js/jquery-3.7.1.min.js}"></script> 
+	<script th:src="@{/js/select2.min.js}"></script>
+	<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Function to update datalist options based on user input
+    function updateOptions(inputField, employeeOptions) {
+      fetch('getAllId')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json(); 
+        })
+        .then(data => {
+          console.log(data);
+
+          employeeOptions.innerHTML = '';
+
+          // Add new options based on the filtered data
+          data.forEach(function(optionValue) {
+            if (optionValue.toLowerCase().includes(inputField.value.toLowerCase())) {
+              var option = document.createElement('option');
+              option.value = optionValue;
+              employeeOptions.appendChild(option);
+            }
+          });
+        })
+        .catch(error => {
+          console.error('Fetch error:', error);
+        });
+    }
+
+    // Define input field and datalist pairs
+    var fieldOptionsPairs = [
+      { inputField: document.getElementById('owner'), employeeOptions: document.getElementById('employeeOptions') },
+      { inputField: document.getElementById('observer'), employeeOptions: document.getElementById('employeeOptions2') },
+      { inputField: document.getElementById('assignee'), employeeOptions: document.getElementById('employeeOptions3') }
+    ];
+
+    // Add event listeners and perform initial calls for each pair
+    fieldOptionsPairs.forEach(function(pair) {
+      if (pair.inputField) { // Check if the input field is not null
+        pair.inputField.addEventListener('input', function() {
+          updateOptions(pair.inputField, pair.employeeOptions);
+        });
+
+        // Initial call to load all options
+        updateOptions(pair.inputField, pair.employeeOptions);
+      }
+    });
+  });
+</script>
+		 
+<!-- <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var employeeOptions = document.getElementById('employeeOptions');
+    var inputField = document.getElementById('owner');
+    
+    var employeeOptions2 = document.getElementById('employeeOptions2');
+    var inputField2 = document.getElementById('observer');
+    
+    var employeeOptions3 = document.getElementById('employeeOptions3');
+    var inputField3 = document.getElementById('assignee');
+
+    // Function to update datalist options based on user input
+    function updateOptions(inputValue) {
+      fetch('getAllId')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json(); 
+        })
+        .then(data => {
+          console.log(data);
+
+        
+          employeeOptions.innerHTML = '';
+
+          // Add new options based on the filtered data
+          data.forEach(function(optionValue) {
+            if (optionValue.toLowerCase().includes(inputValue)) {
+              var option = document.createElement('option');
+              option.value = optionValue;
+              employeeOptions.appendChild(option);
+            }
+          });
+        })
+        .catch(error => {
+          console.error('Fetch error:', error);
+        });
+    }
+
+    // Event listener for input field
+    inputField.addEventListener('input', function() {
+      var value = inputField.value.toLowerCase();
+      console.log("Input value:", value);
+
+      // Update options based on user input
+      updateOptions(value);
+    });
+
+    // Initial call to load all options
+    updateOptions('');
+  });
+</script> -->
+
+ <script type="text/javascript">
+ //for #addModel
+ function putIdInputField(folderUkid) {
+ 	  const ukidInput = document.getElementById('ukid');
+	  ukidInput.value = folderUkid; // Append the value to the input field
+	}
+ </script>
+ 
+  <script type="text/javascript">
+ //for #addMode Sub Task
+ function putIdSubTask(folderUkid) {
+ 	  const ukidInput = document.getElementById('ukid1');
+// 	  alert(folderUkid);
+	  ukidInput.value = folderUkid; // Append the value to the input field
+	}
+ </script>
+ 
+ <script type="text/javascript">
+ 
+ function getBordData(ukid, bordName) {
+	  fetch("/getBord?ukid=" + ukid + "&bordName=" + bordName)
+	    .then(response => response.json())
+	    .then(data => {
+      
+	      const ukidNumberInput = document.getElementById('ukidNumber');
+	      const bordNameInput = document.getElementById('bordName');
+	      const workSpaceNameInput= document.getElementById('workSpaceName');
+	      const folderNameInput = document.getElementById('folderName');
+	      
+	      ukidNumberInput.value= ukid;
+	      bordNameInput.value= data.bordName;
+	      workSpaceNameInput.value=data.workSpaceName;
+	      folderNameInput.value=data.folderName;
+	      
+ 	    })
+	    .catch(error => {
+	      console.error("Error fetching data:", error);
+ 	    });
+	}
+ 
+ </script>
+ 
+ 
+ <script>
+/* const dateInput = document.getElementById('startDate').value;
+alert(dateInput); */
+const dateInput = document.getElementById('startDate').innerText;
+alert(dateInput);
+const oldDate = new Date(dateInput);//"2024-01-23"
+const today = new Date();
+const timeDiff = today.getTime() - oldDate.getTime();
+
+ const dayDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+let dayLabel = "";
+if (dayDiff === 0) {
+  dayLabel = "Today";
+} else if (dayDiff === 1) {
+  dayLabel = `${dayDiff} day`;
+} else {
+  dayLabel = `${dayDiff} days`;
+}
+//alert(dayLabel);
+//Append dayLabel to the element
+//startDateElement.innerText = `${dateInput} - ${dayLabel}`;
+console.log(dayLabel);
+</script> 
+
+  
+</body>
+
+</html>

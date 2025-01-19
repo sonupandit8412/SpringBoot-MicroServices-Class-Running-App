@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+ 
+</head>
+<body>
+
+<section>
+
+ <div class="mt-2 ms-3"><b style="font-size: 25px" class="card-title">Development Space &nbsp;...</b><span class="ms-auto"><button class="btn btn-warning btn-sm" style="float: right;" type="button"   data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+               Create Board
+              </button>
+              <!-- <button style="float: right;" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">Add Task <i class="bi bi-chevron-down"></i></button> --></span></div>
+<div class="container">
+ 				 <div class="row mt-2">
+   				 <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12"><!--  class="col-6" -->
+   				 <div class="card" style="padding: 15px">
+   				 <div class="mb-2"> <b  style="font-size: 18px">Recent</b><span  style="float: right;">See all...</span></div>
+   				  
+					
+					 <div  style="font-size: 14px">
+					 <span  ><i class="bi bi-list-ul"></i>&nbsp;&nbsp;<b >List</b><small> .in Common task</small></span>
+					 <br>
+					  <span  ><i class="bi bi-justify-left"></i>&nbsp;&nbsp;<b >Common Task</b><small> .in Development Space</small></span>
+					  <br>
+					  <span ><i class="bi bi-justify-left"></i>&nbsp;&nbsp;<b >CGP Project</b><small> .in Aruns Teams Project</small></span>
+					 </div>
+					 
+      				</div></div>
+   				 <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12"><!-- class="col-6" -->
+   				  <div class="card" style="padding: 15px">
+   				 <div class="mb-2"><b  style="font-size: 18px">Docs</b><b style="float : right;">+</b></div>
+   				  
+				 	
+					 <div  style="font-size: 14px">
+					 <span ><i class="bi bi-file-earmark-text"></i>&nbsp;&nbsp;<b >Development Framework</b><small> .in Development Framework</small></span>
+					 <br>
+					  <span><i class="bi bi-file-earmark-text"></i>&nbsp;&nbsp;<b >LederShip View Doc</b><small> .in LederShip View Doc</small></span>
+					  <br><br>
+					 </div>
+				</div>
+               
+                </div>
+                
+                <div style="padding: 12px"> 
+                <div class="card" style="padding: 15px">
+                <b>Folders</b>
+                <br>
+                <div class="container">
+				  <div class="row"><!--  th:each="fol : ${folder}" -->
+				    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" th:each="fol : ${folder}">
+				    <div class="card" style="padding: 15px; border: 1px solid black;">
+				     <span ><i class="bi bi-folder-fill"></i>&nbsp;&nbsp;<b th:text="${fol.folderName}">Devas Teams Project</b> </span>
+				     </div>
+				      </div>
+				
+				  </div>
+				</div>
+                
+                </div>
+                </div>
+                
+                
+                 <div style="padding: 12px"> 
+                <div class="card" style="padding: 15px">
+                <b>Lists</b>
+                <br>
+                <div class="container" >
+				  <div class="row table-responsive">
+				    
+              <table class="table datatable">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Progress</th>
+                    <th scope="col">Start</th>
+                    <th scope="col">End</th>
+                     <th scope="col">Priority</th>
+                      <th scope="col">Owner</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>Common Tasks</td>
+                    <td>
+
+               <div class="progress" style="height: 15px;">
+                <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+              2/3</div>
+
+                     </td>
+                    <td>Nov 1</td>
+                    <td>Nov 30</td>
+                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<b class="ri-flag-2-line"></b></td>
+                    <td>&nbsp;&nbsp;&nbsp;&nbsp;<b class="ri-user-add-line"></b></td>
+                  </tr>
+                
+                </tbody>
+              </table>
+
+				  </div>
+				</div>
+                
+                </div>
+                </div>
+                </div>
+          </div>
+          
+          	<!-- Modal -->
+					<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+					  <div class="modal-dialog">
+					    <div class="modal-content">
+					      <div class="modal-header">
+					        <h5 class="modal-title" id="staticBackdropLabel">Create New Task</h5>
+					        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					      </div>
+					       <form th:action="@{/saveCreatedTask}" th:object="${createdTask}" method="post">
+					      <div class="modal-body">
+					        
+
+			               
+			               
+			                <div class="row mb-3">
+			                  <label class="col-sm-3 col-form-label">Board</label>
+			                  <div class="col-sm-9">
+			                   <input type="text" name="bordName" class="form-control" required="required">
+			                   <!--  <select class="form-select" th:field="*{bordName}" required="required" aria-label="Default select example">
+			                      <option value="" selected="">Select</option>
+			                      <option value="CGM IS-1">CGM IS-1</option>
+			                      <option value="CGM IS-2">CGM IS-2</option>
+			                      <option value="CGM IS-3">CGM IS-3</option>
+			                    </select> -->
+			                  </div>
+			                </div>
+			                
+			                 <div class="row mb-3">
+			                  <label class="col-sm-3 col-form-label">Workspace</label>
+			                  <div class="col-sm-9">
+			                   <input type="text" name="workSpaceName" class="form-control" required="required">
+			                   <!--  <select class="form-select" th:field="*{workSpaceName}" required="required" aria-label="Default select example">
+			                      <option value="" selected="">Select</option>
+			                      <option value="Development Space">Development Space</option>
+			                      <option value="Testing Space">Testing Space</option>
+			                      <option value="Security Space">Security Space</option>
+			                      <option value="Common Space">Common Space</option>
+			                    </select> -->
+			                  </div>
+			                </div>
+			                
+			                 <div class="row mb-3">
+			                  <label class="col-sm-3 col-form-label">Folder</label>
+			                  <div class="col-sm-9">
+			                  <input type="text" name="folderName" class="form-control" required="required">
+			                   <!--  <select class="form-select" th:field="*{folderName}" required="required" aria-label="Default select example">
+			                      <option value="" selected="">Select</option>
+			                      <option value="Aruns Projects">Aruns Projects</option>
+			                      <option value="Satish Projects">Satish Projects</option>
+			                      <option value="Devas Projects">Devas Projects</option>
+			                      <option value="HP Possible">HP Possible</option>
+			                    </select> -->
+			                  </div>
+			                </div>
+			
+			               
+					      </div>
+					      
+					      <div class="modal-footer">
+					        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> 
+					        <input type="submit" value="Submit" class="btn btn-primary"> 
+					      </div></form>
+					    </div>
+					  </div>
+					</div>
+					
+	</section>
+
+
+</body>
+</html>
